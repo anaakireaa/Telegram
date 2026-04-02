@@ -61,7 +61,8 @@ UnreadBadgeStyleData &UnreadBadgeStyles() {
 }
 
 void CreateCircleMask(UnreadBadgeSizeData *data, int size) {
-	if (!data->circle.isNull()) {
+	if (!data->circle.isNull()
+		&& qAbs(data->circle.devicePixelRatio() - style::DevicePixelRatio()) < 0.001) {
 		return;
 	}
 	data->circle = style::createCircleMask(size);
@@ -101,9 +102,12 @@ void PaintUnreadBadge(QPainter &p, const QRect &rect, const UnreadBadgeStyle &st
 	const auto bg = (st.sizeId == UnreadBadgeSize::ReactionInDialogs)
 		? styles.reactionBg[index]
 		: styles.bg[index];
-	if (badgeData->left[index].isNull()) {
-		const auto ratio = style::DevicePixelRatio();
-		int imgsize = size * ratio, imgsizehalf = sizehalf * ratio;
+	if (badgeData->left[index].isNull()
+		|| qAbs(
+			badgeData->left[index].devicePixelRatio()
+				- style::DevicePixelRatio()) >= 0.001) {
+		const auto imgsize = style::DevicePixels(size);
+		const auto imgsizehalf = style::DevicePixels(sizehalf);
 		CreateCircleMask(badgeData, size);
 		badgeData->left[index] = PixmapFromImage(
 			ColorizeCircleHalf(badgeData, imgsize, imgsizehalf, 0, bg));

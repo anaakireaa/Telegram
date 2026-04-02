@@ -1809,8 +1809,8 @@ uint64 StickerSetBox::Inner::setId() const {
 QSize StickerSetBox::Inner::boundingBoxSize() const {
 	if (isEmojiSet()) {
 		using namespace Data;
-		const auto size = FrameSizeFromTag(CustomEmojiSizeTag::Large)
-			/ style::DevicePixelRatio();
+		const auto size = qRound(FrameSizeFromTag(CustomEmojiSizeTag::Large)
+			/ style::DevicePixelRatio());
 		return { size, size };
 	}
 	return QSize(
@@ -2075,8 +2075,9 @@ void StickerSetBox::Inner::paintSticker(
 		});
 	} else if (element.lottie && element.lottie->ready()) {
 		lottieFrame = element.lottie->frame();
+		const auto factor = lottieFrame.devicePixelRatio();
 		p.drawImage(
-			QRect(ppos, lottieFrame.size() / style::DevicePixelRatio()),
+			QRect(ppos, lottieFrame.size() / factor),
 			lottieFrame);
 
 		_lottiePlayer->unpause(element.lottie);

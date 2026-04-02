@@ -811,6 +811,13 @@ QImage Reactions::resolveImageFor(const ReactionId &id) {
 		preloadImageFor(id);
 		i = _images.find(id);
 		Assert(i != end(_images));
+	} else if (!i->second.image.isNull()
+		&& qAbs(i->second.image.devicePixelRatio()
+			- style::DevicePixelRatio()) >= 0.001) {
+		_images.erase(i);
+		preloadImageFor(id);
+		i = _images.find(id);
+		Assert(i != end(_images));
 	}
 	auto &set = i->second;
 	set.effect = (id.custom() != 0);

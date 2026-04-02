@@ -1763,7 +1763,7 @@ void InnerWidget::performDrag() {
 	}
 
 	const auto &st = st::defaultDialogRow;
-	auto pixmap = QPixmap(Size(st.height * style::DevicePixelRatio()));
+	auto pixmap = QPixmap(style::DevicePixels(QSize(st.height, st.height)));
 	pixmap.setDevicePixelRatio(style::DevicePixelRatio());
 	pixmap.fill(Qt::transparent);
 	if (const auto draw = PaintUserpicCallback(history->peer, true)) {
