@@ -4817,6 +4817,12 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "lng_url_auth_match_code_title" = "Tap the emoji shown on your other device";
 "lng_url_auth_match_code_info" = "Login request from {domain}";
 
+"lng_open_spoof_title" = "⚠️ URL Spoofing";
+"lng_open_spoof_link" = "Do you want to open link that is masked to look like different link?";
+"lng_open_spoof_link_confirm" = "It is Safe";
+"lng_open_spoof_link_label" = "Link is shown as";
+"lng_open_spoof_link_url" = "Actual link is";
+
 "lng_bot_start" = "Start";
 "lng_bot_choose_group" = "Select a Group";
 "lng_bot_no_groups" = "You have no groups";
